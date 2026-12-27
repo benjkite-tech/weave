@@ -1,7 +1,7 @@
 {
   "name": "weave",
   "version": "1.0.0",
-  "description": "Weave — values that run your org, not your wall. A Yite Labs experiment.",
+  "description": "Weave — values that run your org, not your wall. A Ben Kite experiment.",
   "private": true,
   "type": "module",
   "scripts": {
