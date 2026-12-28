@@ -29,11 +29,19 @@ function limited(ip) {
   return arr.length > RATE.max;
 }
 
+// Only this tool's own pages may call this endpoint. A script can fake the header,
+// so this stops other websites, not a determined person. The limits below cap the cost.
+function sameSite(req) {
+  try { return new URL(req.headers.origin).host === req.headers.host; } catch { return false; }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (!sameSite(req)) return res.status(403).json({ error: 'Not allowed' });
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (limited(ip)) {
@@ -43,7 +51,10 @@ export default async function handler(req, res) {
   try {
     const { system, prompt } = req.body || {};
     if (!prompt) return res.status(400).json({ error: 'Missing prompt' });
-    if (typeof prompt === 'string' && prompt.length > 8000) {
+    if (typeof prompt !== 'string' || (system !== undefined && typeof system !== 'string')) {
+      return res.status(400).json({ error: 'Bad request' });
+    }
+    if (prompt.length > 8000 || (system || '').length > 4000) {
       return res.status(400).json({ error: 'Prompt too long' });
     }
 
@@ -67,6 +78,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ text });
   } catch (err) {
     console.error('generate error:', err);
-    return res.status(500).json({ error: 'Generation failed', detail: String(err?.message || err) });
+    return res.status(500).json({ error: 'Generation failed' });
   }
 }
