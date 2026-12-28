@@ -14,7 +14,7 @@ import { generateText } from 'ai';
  */
 
 // For the direct Anthropic provider use the bare model id; for the Gateway use the prefixed string.
-const ANTHROPIC_MODEL = process.env.WEAVE_MODEL || 'claude-sonnet-4-5';
+const ANTHROPIC_MODEL = process.env.WEAVE_MODEL || 'claude-sonnet-4-6';
 const GATEWAY_MODEL = 'anthropic/' + ANTHROPIC_MODEL;
 
 // Best-effort in-memory rate limit (per warm instance).
