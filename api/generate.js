@@ -14,7 +14,7 @@ import { generateText } from 'ai';
  */
 
 // For the direct Anthropic provider use the bare model id; for the Gateway use the prefixed string.
-const ANTHROPIC_MODEL = process.env.WEAVE_MODEL || 'claude-sonnet-4-6';
+const ANTHROPIC_MODEL = process.env.WEAVE_MODEL || 'claude-sonnet-5-6';
 const GATEWAY_MODEL = 'anthropic/' + ANTHROPIC_MODEL;
 
 // Best-effort in-memory rate limit (per warm instance).
@@ -68,11 +68,15 @@ export default async function handler(req, res) {
       model = GATEWAY_MODEL;
     }
 
+    // Sonnet 5.6 always thinks a little before it answers, and that thinking counts
+    // towards the token cap. Low effort keeps replies quick, and the cap leaves room
+    // for the thinking plus the answer while still limiting what one call can cost.
     const { text } = await generateText({
       model,
       system: system || undefined,
       prompt,
-      maxOutputTokens: 1500,
+      maxOutputTokens: 4000,
+      providerOptions: { anthropic: { effort: 'low' } },
     });
 
     return res.status(200).json({ text });
