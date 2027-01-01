@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/tinkering/weave",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/tinkering/weave/:path*",
