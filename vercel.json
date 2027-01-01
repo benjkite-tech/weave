@@ -7,8 +7,12 @@
       "destination": "/"
     },
     {
-      "source": "/tinkering/weave/:path*",
-      "destination": "/:path*"
+      "source": "/tinkering/weave/",
+      "destination": "/"
+    },
+    {
+      "source": "/tinkering/weave/:path+",
+      "destination": "/:path+"
     },
     {
       "source": "/",
