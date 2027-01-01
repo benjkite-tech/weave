@@ -1044,7 +1044,7 @@ function flash(msg){
 
 /* ---------------- AI helper ---------------- */
 async function askAI(system,user){
-  const res=await fetch("/api/generate",{
+  const res=await fetch("/tinkering/weave/api/generate",{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({system:system,prompt:user})
