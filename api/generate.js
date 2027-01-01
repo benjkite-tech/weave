@@ -47,6 +47,8 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // TEMPORARY: check which client address the rate limit sees through the benkite.co proxy. Remove after one request.
+  console.log('ip_check', JSON.stringify({ xff: req.headers['x-forwarded-for'], real: req.headers['x-real-ip'], vff: req.headers['x-vercel-forwarded-for'], host: req.headers.host, origin: req.headers.origin }));
   if (!sameSite(req)) return res.status(403).json({ error: 'Not allowed' });
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
